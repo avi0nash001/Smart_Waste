@@ -759,7 +759,7 @@ export function CitizenPortal({
                 <div>
                   <h2 className="font-display font-semibold text-base text-[#111827]">Live Ward Collection Fleet</h2>
                   <p className="text-xs text-neutral-500">
-                    OpenStreetMap live view · Simulated vehicles are explicitly labelled Simulation Mode
+                    Satellite live view · Simulated vehicles are explicitly labelled Simulation Mode
                   </p>
                 </div>
               </div>

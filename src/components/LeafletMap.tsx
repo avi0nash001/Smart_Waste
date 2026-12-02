@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { VehicleRecord, SmartBinRecord, ComplaintRecord } from '../types/smartwaste';
@@ -20,7 +20,6 @@ interface LeafletMapProps {
   routeOverlay?: RouteOverlay;
   userPin?: { lat: number; lng: number; label: string } | null;
   onMapClick?: (lat: number, lng: number) => void;
-  defaultLayer?: 'street' | 'satellite';
 }
 
 export function LeafletMap({
@@ -34,16 +33,12 @@ export function LeafletMap({
   routeOverlay,
   userPin,
   onMapClick,
-  defaultLayer = 'street',
 }: LeafletMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
-  const streetTileRef = useRef<L.TileLayer | null>(null);
-  const satTileGroupRef = useRef<L.LayerGroup | null>(null);
   const clickCallbackRef = useRef(onMapClick);
   clickCallbackRef.current = onMapClick;
-  const [baseLayer, setBaseLayer] = useState<'street' | 'satellite'>(defaultLayer);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -52,11 +47,6 @@ export function LeafletMap({
       center,
       zoom,
       zoomControl: true,
-    });
-
-    const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19,
     });
 
     const satImagery = L.tileLayer(
@@ -72,19 +62,11 @@ export function LeafletMap({
         maxZoom: 19,
       }
     );
-    const satGroup = L.layerGroup([satImagery, satLabels]);
-
-    if (baseLayer === 'satellite') {
-      satGroup.addTo(map);
-    } else {
-      streetLayer.addTo(map);
-    }
+    L.layerGroup([satImagery, satLabels]).addTo(map);
 
     const group = L.layerGroup().addTo(map);
     mapRef.current = map;
     layerGroupRef.current = group;
-    streetTileRef.current = streetLayer;
-    satTileGroupRef.current = satGroup;
 
     map.on('click', (e: L.LeafletMouseEvent) => {
       clickCallbackRef.current?.(Number(e.latlng.lat.toFixed(6)), Number(e.latlng.lng.toFixed(6)));
@@ -94,25 +76,8 @@ export function LeafletMap({
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
-      streetTileRef.current = null;
-      satTileGroupRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    const streetLayer = streetTileRef.current;
-    const satGroup = satTileGroupRef.current;
-    if (!map || !streetLayer || !satGroup) return;
-
-    if (baseLayer === 'satellite') {
-      if (map.hasLayer(streetLayer)) map.removeLayer(streetLayer);
-      if (!map.hasLayer(satGroup)) satGroup.addTo(map);
-    } else {
-      if (map.hasLayer(satGroup)) map.removeLayer(satGroup);
-      if (!map.hasLayer(streetLayer)) streetLayer.addTo(map);
-    }
-  }, [baseLayer]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -281,30 +246,6 @@ export function LeafletMap({
 
   return (
     <div className="relative w-full">
-      <div
-        className="absolute top-3 right-3 z-[1000] inline-flex bg-white/95 backdrop-blur-sm border border-neutral-300 rounded-md p-0.5 shadow-sm"
-        role="group"
-        aria-label="Map layer switcher"
-      >
-        <button
-          type="button"
-          onClick={() => setBaseLayer('street')}
-          className={`px-2.5 py-1 text-[11px] font-semibold rounded cursor-pointer transition-colors ${
-            baseLayer === 'street' ? 'bg-[#11382B] text-white' : 'text-neutral-700 hover:bg-neutral-100'
-          }`}
-        >
-          Street Map
-        </button>
-        <button
-          type="button"
-          onClick={() => setBaseLayer('satellite')}
-          className={`px-2.5 py-1 text-[11px] font-semibold rounded cursor-pointer transition-colors ${
-            baseLayer === 'satellite' ? 'bg-[#11382B] text-white' : 'text-neutral-700 hover:bg-neutral-100'
-          }`}
-        >
-          Satellite
-        </button>
-      </div>
       <div
         ref={containerRef}
         data-testid="smartwaste-map"

@@ -309,7 +309,7 @@ export function LandingPage({ language, onLanguageChange, onOpenAuth, onDemoLogi
                     Live Bengaluru Pilot Mapping — Fleet & Smart Bins
                   </h3>
                   <p className="text-xs text-neutral-600 mt-0.5">
-                    Real OpenStreetMap & Satellite imagery showing {vehicles.length || 6} electric collection vehicles and {bins.length || 16} IoT smart bins across Indiranagar, Koramangala, Jayanagar, Malleswaram & Whitefield.
+                    Live Satellite imagery showing {vehicles.length || 6} electric collection vehicles and {bins.length || 16} IoT smart bins across Indiranagar, Koramangala, Jayanagar, Malleswaram & Whitefield.
                   </p>
                 </div>
                 <span className="font-mono text-[11px] text-neutral-500">Click any truck or bin marker for live status</span>
@@ -346,7 +346,7 @@ export function LandingPage({ language, onLanguageChange, onOpenAuth, onDemoLogi
               {
                 icon: Truck,
                 title: '02. Live Vehicle Tracking',
-                desc: 'OpenStreetMap + Leaflet tracking with throttled GPS ingestion, route completion progress, freshness timestamps, and clearly labelled simulation mode.',
+                desc: 'Satellite + Leaflet tracking with throttled GPS ingestion, route completion progress, freshness timestamps, and clearly labelled simulation mode.',
               },
               {
                 icon: BellRing,
