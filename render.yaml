@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smartwaste-api
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: IOT_DEVICE_TOKEN
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false

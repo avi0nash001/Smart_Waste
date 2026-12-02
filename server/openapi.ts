@@ -1,0 +1,58 @@
+export const openApiSpec = {
+  openapi: '3.0.3',
+  info: {
+    title: 'SmartWaste Municipal Operations API',
+    version: '1.0.0',
+    description:
+      'REST API for SmartWaste — Intelligent Smart City Waste Management System covering authentication, location-based scheduling, live GPS vehicle tracking, IoT smart bin telemetry, citizen complaints, Gemini AI segregation & assistant, and municipal analytics.',
+  },
+  servers: [{ url: '/api/v1' }],
+  paths: {
+    '/auth/register': { post: { summary: 'Register citizen account with street location' } },
+    '/auth/login': { post: { summary: 'Authenticate user and issue JWT token' } },
+    '/users/me': {
+      get: { summary: 'Get authenticated user profile and residential location' },
+      patch: { summary: 'Update language preference or residential street location' },
+    },
+    '/cities': { get: { summary: 'List supported cities' } },
+    '/wards': { get: { summary: 'List wards by city' } },
+    '/localities': { get: { summary: 'List localities by ward' } },
+    '/streets': { get: { summary: 'List streets by locality' } },
+    '/schedules': {
+      get: { summary: 'Query collection schedules by ward or street' },
+      post: { summary: 'Create verified municipal schedule (Admin/Supervisor)' },
+    },
+    '/schedules/next': { get: { summary: 'Compute next valid collection window excluding holidays' } },
+    '/schedules/calendar': { get: { summary: 'Get 30-day calendar of pickups and exceptions' } },
+    '/schedules/{id}': {
+      patch: { summary: 'Update schedule and notify affected residents' },
+      delete: { summary: 'Delete schedule (Admin)' },
+    },
+    '/vehicles': {
+      get: { summary: 'List vehicles with latest GPS coordinates and freshness' },
+      post: { summary: 'Register municipal collection vehicle (Admin)' },
+    },
+    '/vehicles/{id}/location': { post: { summary: 'Submit throttled GPS or simulation vehicle coordinates' } },
+    '/routes/optimize': { post: { summary: 'Optimize route stop sequence using OSRM or 2-opt fallback' } },
+    '/worker/assignments': { get: { summary: 'Get assigned vehicle, route stops, and complaints for worker' } },
+    '/collections/start': { post: { summary: 'Start assigned collection route' } },
+    '/collections/{id}/complete': { post: { summary: 'Mark collection stop completed' } },
+    '/collections/{id}/report-issue': { post: { summary: 'Report missed pickup, blocked road, or overflowing bin' } },
+    '/bins': { get: { summary: 'List smart bins with fill classification and sensor status' } },
+    '/iot/sensor-readings': { post: { summary: 'Ingest IoT ultrasonic sensor reading and trigger threshold alerts' } },
+    '/iot/simulate-step': { post: { summary: 'Advance simulated IoT fill levels (labelled simulated)' } },
+    '/complaints': {
+      get: { summary: 'List complaints scoped by user role and filters' },
+      post: { summary: 'Submit citizen complaint with optional image evidence and duplicate check' },
+    },
+    '/complaints/{id}/status': { patch: { summary: 'Update complaint lifecycle status and audit history' } },
+    '/complaints/{id}/assign': { post: { summary: 'Assign sanitation worker to complaint (Admin/Supervisor)' } },
+    '/notifications': { get: { summary: 'List user notifications with unread count' } },
+    '/notifications/{id}/read': { patch: { summary: 'Mark notification as read' } },
+    '/ai/classify-waste': { post: { summary: 'Classify uploaded waste photo via Gemini Vision or manual fallback' } },
+    '/ai/assistant': { post: { summary: 'Query multilingual SmartWaste assistant grounded in live DB data' } },
+    '/analytics/overview': { get: { summary: 'Operational KPIs across collections, vehicles, bins, and complaints' } },
+    '/analytics/wards': { get: { summary: 'Ward-wise cleanliness scores with transparent indicator weights' } },
+    '/analytics/export': { get: { summary: 'Download CSV operational report' } },
+  },
+};

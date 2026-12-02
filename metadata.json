@@ -1,0 +1,6 @@
+{
+  "name": "SmartWaste",
+  "description": "Intelligent Smart City Waste Management System connecting citizens, sanitation workers, smart bins, and municipal authorities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

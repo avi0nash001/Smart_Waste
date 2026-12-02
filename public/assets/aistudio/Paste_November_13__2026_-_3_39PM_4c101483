@@ -1,0 +1,1192 @@
+# MASTER PROMPT — SMARTWASTE
+## Complete Smart City Waste Management Ecosystem | Frontend + Backend + Database + AI + IoT
+
+Act as an elite product engineering team consisting of a principal software architect, senior frontend engineer, backend engineer, database architect, AI/ML engineer, IoT engineer, cybersecurity specialist and premium UI/UX designer.
+
+Your mission is to design, develop, test and deploy a complete full-stack application named **SmartWaste — Intelligent Smart City Waste Management System**.
+
+This is not a static prototype, landing-page-only project or collection timetable application.
+
+Build a fully functional, integrated smart city platform that connects citizens, sanitation workers, garbage collection vehicles, smart bins and municipal authorities through a centralized digital ecosystem.
+
+Every major feature must have a functional frontend, backend API, database integration, proper authentication, validation and error handling.
+
+Do not create disconnected demonstrations or buttons that do nothing.
+
+---
+
+# PART 1 — PRODUCT VISION
+
+## Problem statement
+
+Urban residents frequently struggle to know when garbage collection vehicles will arrive in their streets. Inconsistent collection schedules, missed pickups, overflowing garbage bins, inefficient vehicle routes and limited communication between citizens and municipal authorities create serious sanitation problems.
+
+Municipal authorities also lack centralized visibility into vehicle movements, collection efficiency, complaint resolution and waste generation patterns.
+
+## Proposed solution
+
+SmartWaste provides a unified intelligent waste management platform that:
+
+- Informs citizens about exact scheduled collection windows.
+- Tracks garbage collection vehicles.
+- Sends automated collection reminders.
+- Monitors smart garbage bins through IoT sensors.
+- Allows citizens to report sanitation issues.
+- Helps municipal authorities manage collection operations.
+- Uses AI for waste identification and segregation.
+- Optimizes vehicle routes.
+- Measures community cleanliness.
+- Supports multilingual communication.
+
+## Product objectives
+
+1. Make garbage collection predictable.
+2. Reduce missed collections.
+3. Improve municipal operational efficiency.
+4. Encourage responsible waste segregation.
+5. Reduce overflowing garbage bins.
+6. Improve transparency between citizens and authorities.
+
+---
+
+# PART 2 — TECHNOLOGY STACK
+
+Use the following architecture unless an existing repository requires a compatible alternative.
+
+### Frontend
+
+- React 19.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Framer Motion for animations.
+- Reusable component architecture.
+- Lucide icons.
+- Recharts for analytics.
+- Leaflet with OpenStreetMap for interactive maps.
+
+### Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST API architecture.
+- WebSocket or Supabase Realtime for live updates.
+
+### Database and authentication
+
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Storage.
+- Row Level Security.
+- Database migrations and seed scripts.
+
+### AI integrations
+
+- Gemini API or another configurable vision-capable provider.
+- AI-based waste classification.
+- Natural-language waste management assistant.
+- AI-powered operational insights.
+
+### Maps and routing
+
+- OpenStreetMap.
+- Leaflet.
+- Configurable routing provider such as OSRM.
+- GPS integration-ready vehicle tracking.
+
+### Deployment
+
+- Frontend: Vercel.
+- Backend: Render or compatible Node.js hosting.
+- Database: Supabase.
+
+Keep all API keys and secrets in environment variables.
+
+Never expose service-role keys, private API credentials or database secrets in frontend code.
+
+---
+
+# PART 3 — APPLICATION ARCHITECTURE
+
+Build four clearly separated application experiences.
+
+1. Citizen Portal.
+2. Sanitation Worker Portal.
+3. Municipal Administrator Portal.
+4. Smart City Operations Dashboard.
+
+Use role-based navigation and backend authorization.
+
+### User roles
+
+- Citizen.
+- Collection Worker.
+- Municipal Supervisor.
+- Municipal Administrator.
+
+Each role must have different permissions.
+
+Citizens must not be able to modify collection schedules or vehicle assignments.
+
+Workers must only manage their assigned routes and collection activities.
+
+Administrators must have permission to manage city operations.
+
+---
+
+# PART 4 — COMPLETE FRONTEND DESIGN
+
+Create a visually exceptional and highly usable interface.
+
+## Design direction
+
+The application should look like a premium smart city SaaS product.
+
+Visual requirements:
+
+- Modern environmental design language.
+- Deep forest green, emerald, off-white and neutral surfaces.
+- Professional typography.
+- Carefully designed dashboard cards.
+- Subtle gradients.
+- Refined glass effects where appropriate.
+- Smooth page transitions.
+- Interactive charts.
+- Animated status indicators.
+- Premium map visualizations.
+- Consistent iconography.
+- Responsive layouts.
+
+Do not make the interface look like a generic admin dashboard.
+
+Avoid excessive gradients, excessive rounded cards, unnecessary animations and clutter.
+
+Prioritize readability and information hierarchy.
+
+## A. Public landing page
+
+Build a complete landing page with:
+
+1. Premium navigation bar.
+2. SmartWaste branding.
+3. Hero section explaining the solution.
+4. Animated smart city illustration or visual.
+5. How it works section.
+6. Six core feature sections.
+7. AI and IoT capabilities section.
+8. Environmental impact section.
+9. Statistics and impact visualization.
+10. Citizen and municipal access sections.
+11. FAQ.
+12. Footer.
+
+Include clear Login and Get Started actions.
+
+## B. Authentication
+
+Implement:
+
+- Registration.
+- Login.
+- Logout.
+- Forgot password.
+- Password reset.
+- Protected routes.
+- Role-based redirection.
+- Session persistence.
+- Input validation.
+- Secure error handling.
+
+Allow citizens to register and select their residential location.
+
+Worker and administrator accounts must use authorized provisioning or invitation flows.
+
+Never allow users to obtain administrator privileges through public registration.
+
+## C. Citizen dashboard
+
+The citizen dashboard must prioritize the next garbage collection.
+
+Display:
+
+- Next pickup date.
+- Expected collection time window.
+- Waste category.
+- Collection status.
+- Nearby vehicle status.
+- Countdown to pickup.
+- Latest notifications.
+- Complaint status.
+- Neighborhood cleanliness score.
+
+Create a prominent Next Collection component.
+
+Example:
+
+NEXT COLLECTION
+
+Tomorrow | 7:30 AM – 8:30 AM
+
+Wet Waste
+
+Status: Scheduled
+
+Make the expected arrival window clearly distinguishable from live estimated arrival time.
+
+## D. Worker dashboard
+
+Display:
+
+- Assigned vehicle.
+- Today's collection route.
+- Total collection points.
+- Completed points.
+- Pending points.
+- Critical bins.
+- Assigned complaints.
+- Work status.
+- Route map.
+
+Provide large mobile-friendly controls:
+
+- Start Route.
+- Mark Collection Completed.
+- Report Missed Collection.
+- Report Overflowing Bin.
+- Report Blocked Road.
+- Complete Route.
+
+## E. Municipal dashboard
+
+Display:
+
+- Total registered citizens.
+- Active collection vehicles.
+- Today's completed collections.
+- Pending collections.
+- Missed pickups.
+- Active complaints.
+- Critical smart bins.
+- Collection efficiency.
+- Ward cleanliness scores.
+
+Include charts, maps, filters, searchable tables and detailed records.
+
+---
+
+# PART 5 — THE SIX CORE FEATURES
+
+These six modules are mandatory. Fully implement all six.
+
+## FEATURE 1: SMART WASTE COLLECTION TIMETABLE
+
+Build a dynamic location-based collection scheduling engine.
+
+### Citizen functionality
+
+Citizens should select:
+
+- City.
+- Ward.
+- Locality.
+- Street.
+- Residential address or approved location identifier.
+
+Display the collection timetable relevant to that location.
+
+Support separate waste categories:
+
+- Wet waste.
+- Dry waste.
+- Recyclable waste.
+- Hazardous waste.
+- Special waste.
+
+Display:
+
+- Collection day.
+- Expected collection window.
+- Next pickup.
+- Last completed collection.
+- Schedule status.
+- Upcoming holidays.
+- Schedule changes.
+
+Provide:
+
+- Daily view.
+- Weekly calendar.
+- Monthly calendar.
+- Next pickup countdown.
+- Collection history.
+
+### Administrator functionality
+
+Administrators must be able to:
+
+- Create collection schedules.
+- Edit schedules.
+- Delete schedules.
+- Assign vehicles.
+- Assign workers.
+- Assign wards and streets.
+- Configure different waste categories.
+- Configure collection time windows.
+- Handle public holidays.
+- Create temporary schedule changes.
+
+### Business logic
+
+Implement reliable next-pickup calculations.
+
+Prevent duplicate schedules for the same location, waste category and collection period.
+
+Automatically update citizen-facing timetables when administrators change schedules.
+
+Never represent unverified or demonstration schedules as officially confirmed municipal information.
+
+---
+
+## FEATURE 2: LIVE GARBAGE TRUCK TRACKING
+
+Build an interactive map-based tracking system.
+
+### Citizen interface
+
+Citizens should be able to see:
+
+- Nearby assigned garbage collection vehicle.
+- Vehicle location.
+- Vehicle status.
+- Expected arrival window.
+- Distance to collection area when reliable location data exists.
+- Collection route progress.
+
+Vehicle statuses:
+
+- Not Started.
+- On Route.
+- Approaching.
+- Collection in Progress.
+- Completed.
+- Delayed.
+- Offline.
+
+### Worker interface
+
+Allow workers to:
+
+- Start their route.
+- Share GPS location with permission.
+- Update vehicle status.
+- Mark collection points completed.
+- Report route obstructions.
+
+### Administrator interface
+
+Allow administrators to:
+
+- Monitor all available vehicles.
+- View routes.
+- View route completion.
+- Assign vehicles.
+- Reassign vehicles.
+- Identify inactive vehicles.
+- Monitor delays.
+
+### Technical implementation
+
+Design a vehicle tracking service that accepts GPS coordinates with timestamps.
+
+Use WebSocket or Supabase Realtime for location updates.
+
+Throttle location updates to prevent excessive requests.
+
+Implement location freshness indicators.
+
+If GPS hardware or live location permission is unavailable, provide a clearly labelled simulation mode.
+
+Simulated movement must never be presented as real vehicle tracking.
+
+---
+
+## FEATURE 3: INTELLIGENT PICKUP NOTIFICATIONS
+
+Create a complete notification engine.
+
+### Notification events
+
+1. Upcoming collection.
+2. Collection reminder.
+3. Vehicle approaching.
+4. Vehicle delayed.
+5. Collection completed.
+6. Schedule changed.
+7. Holiday notification.
+8. Missed collection.
+9. Complaint acknowledged.
+10. Complaint resolved.
+11. Critical bin alert.
+
+### Notification functionality
+
+- In-app notification center.
+- Unread notification count.
+- Read/unread state.
+- Notification history.
+- Notification preferences.
+- Ward-specific announcements.
+- Targeted citizen notifications.
+
+Prepare support for:
+
+- Browser push notifications.
+- Email notifications.
+- SMS integration.
+- Mobile push notifications.
+
+Use actual providers when configured.
+
+### Scheduling logic
+
+Implement backend scheduled jobs or an appropriate scheduling mechanism.
+
+Generate reminders based on configured collection windows.
+
+Prevent duplicate notifications through idempotency keys and event tracking.
+
+Ensure that time zones are handled correctly.
+
+---
+
+## FEATURE 4: SMART BIN MONITORING USING IoT
+
+Create an IoT-ready smart bin management module.
+
+### Smart bin data model
+
+Every bin should contain:
+
+- Unique bin ID.
+- Bin name.
+- City.
+- Ward.
+- Location coordinates.
+- Waste category.
+- Fill level.
+- Sensor status.
+- Last reading timestamp.
+- Battery level, if supported.
+- Operational status.
+
+### Fill-level classification
+
+- 0–50%: Normal.
+- 51–75%: Moderate.
+- 76–90%: High.
+- 91–100%: Critical.
+
+### Dashboard functionality
+
+Display:
+
+- Total bins.
+- Normal bins.
+- Moderate bins.
+- High-fill bins.
+- Critical bins.
+- Offline sensors.
+- Last sensor update.
+- Bin locations on map.
+
+### IoT backend
+
+Create secure endpoints for sensor readings.
+
+Example:
+
+POST /api/iot/sensor-readings
+
+Validate device identity and payload.
+
+Store sensor readings with timestamps.
+
+Use authenticated device credentials, API tokens or another secure device authentication mechanism.
+
+Trigger alerts when configured thresholds are crossed.
+
+Avoid duplicate alerts for repeated readings above the same threshold.
+
+### Demonstration mode
+
+Provide a simulation engine to generate realistic fill-level changes.
+
+Clearly identify simulated sensor readings.
+
+Prepare the architecture for ESP32, ultrasonic sensors and other real IoT devices.
+
+---
+
+## FEATURE 5: CITIZEN COMPLAINT AND REPORTING SYSTEM
+
+Build a complete complaint management workflow.
+
+### Citizen functionality
+
+Citizens should be able to report:
+
+- Missed garbage collection.
+- Overflowing bins.
+- Illegal dumping.
+- Uncollected wet waste.
+- Uncollected dry waste.
+- Roadside garbage accumulation.
+- Other sanitation issues.
+
+Each complaint should allow:
+
+- Category.
+- Description.
+- Photograph upload.
+- Location.
+- Submission date.
+- Complaint ID.
+
+Allow users to track their complaints.
+
+### Complaint lifecycle
+
+Submitted → Acknowledged → Assigned → In Progress → Resolved.
+
+Include Reopened where appropriate.
+
+### Administrator functionality
+
+Administrators should be able to:
+
+- View all complaints.
+- Filter by ward.
+- Filter by category.
+- Filter by status.
+- Assign workers.
+- Set priority.
+- Update status.
+- Add resolution notes.
+- View complaint images.
+- Monitor resolution time.
+
+### Worker functionality
+
+Workers should be able to:
+
+- View assigned complaints.
+- Accept assignments.
+- Update progress.
+- Upload resolution evidence.
+- Mark complaints resolved.
+
+### Additional intelligence
+
+Detect likely duplicate reports using location, category and time-window similarity.
+
+Flag repeated problem areas.
+
+Create complaint heatmaps.
+
+Maintain a complete complaint activity history.
+
+Never automatically mark a complaint resolved without a valid authorized action.
+
+---
+
+## FEATURE 6: MUNICIPAL AUTHORITY MANAGEMENT DASHBOARD
+
+Create a powerful centralized municipal operations platform.
+
+### City management
+
+Administrators should be able to manage:
+
+- Cities.
+- Wards.
+- Localities.
+- Streets.
+- Collection points.
+- Waste categories.
+
+### Vehicle management
+
+Implement:
+
+- Vehicle registration.
+- Vehicle ID.
+- Vehicle type.
+- Capacity.
+- Driver/worker assignment.
+- Operational status.
+- Route assignment.
+- Service history.
+
+### Worker management
+
+Implement:
+
+- Worker profiles.
+- Assigned wards.
+- Assigned vehicles.
+- Work schedules.
+- Collection history.
+- Performance information.
+
+### Operational monitoring
+
+Display:
+
+- Daily collection completion.
+- Missed collections.
+- Delayed routes.
+- Complaint resolution.
+- Critical bins.
+- Vehicle availability.
+- Ward performance.
+
+### Analytics
+
+Create:
+
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Ward-wise reports.
+- Collection efficiency reports.
+- Complaint resolution reports.
+- Vehicle utilization reports.
+- Waste category reports.
+
+Allow CSV export.
+
+Provide useful filters and date ranges.
+
+### Administrative controls
+
+Provide secure management for:
+
+- Users.
+- Permissions.
+- Collection schedules.
+- Vehicles.
+- Workers.
+- Smart bins.
+- Complaints.
+- Notifications.
+- System configuration.
+
+Record administrative changes in an audit log.
+
+---
+
+# PART 6 — ADVANCED INTELLIGENCE FEATURES
+
+In addition to the six mandatory modules, implement the following integrated capabilities.
+
+## A. AI Waste Segregation Assistant
+
+Build an AI assistant that accepts an uploaded waste photograph.
+
+It should identify likely categories:
+
+- Wet.
+- Dry.
+- Recyclable.
+- Hazardous.
+- Electronic waste.
+- Other special waste.
+
+Return:
+
+- Predicted category.
+- Confidence score.
+- Disposal guidance.
+- Recycling guidance.
+- Safety precautions when appropriate.
+
+Use an actual vision model when configured.
+
+Do not claim image analysis has occurred if the model provider is unavailable.
+
+Provide uncertainty handling and a manual fallback.
+
+## B. AI SmartWaste Assistant
+
+Build an interactive conversational assistant.
+
+Citizens can ask:
+
+- When will garbage be collected in my street?
+- Which waste category is collected tomorrow?
+- Where should I dispose of batteries?
+- How do I report a missed pickup?
+- What is the status of my complaint?
+- What does the cleanliness score mean?
+
+The assistant must retrieve information from authorized application data.
+
+It must not invent municipal schedules, complaint statuses or vehicle locations.
+
+Include Kannada, Hindi and English support.
+
+## C. Dynamic Collection Route Optimization
+
+Build a route optimization service.
+
+Consider:
+
+- Collection points.
+- Vehicle location.
+- Vehicle availability.
+- Road distance.
+- Bin fill levels.
+- Priority complaints.
+- Vehicle capacity.
+- Route completion status.
+
+Provide optimized route suggestions.
+
+Display routes on an interactive map.
+
+Compare original and optimized routes.
+
+Calculate savings only from actual routing results.
+
+If optimization is unavailable, explain why and provide a basic route-ordering fallback.
+
+## D. Community Cleanliness Score
+
+Generate ward-wise cleanliness scores using transparent measurable indicators.
+
+Possible indicators:
+
+- Collection completion rate.
+- Missed pickup rate.
+- Complaint resolution rate.
+- Critical bin frequency.
+- Sanitation inspection results.
+
+Display rankings, trends and improvement opportunities.
+
+Do not use arbitrary or fabricated scores without explaining the calculation.
+
+## E. Multilingual Support
+
+Implement interface localization for:
+
+- English.
+- Kannada.
+- Hindi.
+
+Include a persistent language selector.
+
+Translate navigation, forms, notifications, system messages and essential citizen guidance.
+
+Avoid translating database identifiers or technical values.
+
+---
+
+# PART 7 — DATABASE DESIGN
+
+Create a properly normalized PostgreSQL database.
+
+Implement migrations, foreign keys, indexes, constraints and timestamps.
+
+Required tables:
+
+1. profiles
+2. roles
+3. cities
+4. wards
+5. localities
+6. streets
+7. waste_categories
+8. collection_schedules
+9. schedule_exceptions
+10. vehicles
+11. workers
+12. vehicle_assignments
+13. collection_routes
+14. collection_points
+15. collection_events
+16. vehicle_locations
+17. smart_bins
+18. sensor_devices
+19. sensor_readings
+20. complaints
+21. complaint_attachments
+22. complaint_assignments
+23. complaint_history
+24. notifications
+25. notification_preferences
+26. waste_classifications
+27. cleanliness_scores
+28. announcements
+29. audit_logs
+30. user_locations
+
+Define appropriate relationships.
+
+### Database requirements
+
+- Use UUID primary keys where appropriate.
+- Use created_at and updated_at.
+- Add indexes for frequent queries.
+- Prevent duplicate schedules.
+- Store location coordinates using appropriate geographic data types or PostGIS where available.
+- Use database transactions for critical workflows.
+- Protect sensitive user information.
+- Implement Row Level Security policies.
+- Maintain audit trails.
+
+Provide a complete database migration folder and seed scripts.
+
+---
+
+# PART 8 — BACKEND API ARCHITECTURE
+
+Implement versioned REST APIs.
+
+Use a consistent response format and centralized error handling.
+
+Suggested endpoints:
+
+### Authentication and profiles
+
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- GET /api/v1/users/me
+- PATCH /api/v1/users/me
+
+### Location management
+
+- GET /api/v1/cities
+- GET /api/v1/wards
+- GET /api/v1/localities
+- GET /api/v1/streets
+
+### Collection schedules
+
+- GET /api/v1/schedules
+- GET /api/v1/schedules/next
+- GET /api/v1/schedules/calendar
+- POST /api/v1/schedules
+- PATCH /api/v1/schedules/:id
+- DELETE /api/v1/schedules/:id
+
+### Vehicles
+
+- GET /api/v1/vehicles
+- GET /api/v1/vehicles/:id
+- POST /api/v1/vehicles
+- PATCH /api/v1/vehicles/:id
+- POST /api/v1/vehicles/:id/location
+- GET /api/v1/vehicles/:id/route
+
+### Worker collection operations
+
+- GET /api/v1/worker/assignments
+- POST /api/v1/collections/start
+- POST /api/v1/collections/:id/complete
+- POST /api/v1/collections/:id/report-issue
+
+### Smart bins
+
+- GET /api/v1/bins
+- GET /api/v1/bins/:id
+- POST /api/v1/iot/sensor-readings
+- GET /api/v1/iot/alerts
+
+### Complaints
+
+- POST /api/v1/complaints
+- GET /api/v1/complaints
+- GET /api/v1/complaints/:id
+- PATCH /api/v1/complaints/:id/status
+- POST /api/v1/complaints/:id/assign
+- POST /api/v1/complaints/:id/attachments
+
+### Notifications
+
+- GET /api/v1/notifications
+- PATCH /api/v1/notifications/:id/read
+- POST /api/v1/notifications/preferences
+
+### AI
+
+- POST /api/v1/ai/classify-waste
+- POST /api/v1/ai/assistant
+
+### Analytics
+
+- GET /api/v1/analytics/overview
+- GET /api/v1/analytics/collections
+- GET /api/v1/analytics/complaints
+- GET /api/v1/analytics/wards
+
+Implement request validation, pagination, filtering, authorization and rate limiting.
+
+Document APIs using Swagger/OpenAPI.
+
+---
+
+# PART 9 — REAL-TIME INTEGRATION
+
+Use Supabase Realtime or WebSocket services where appropriate.
+
+Synchronize:
+
+- Vehicle locations.
+- Collection status.
+- Smart-bin readings.
+- Critical bin alerts.
+- Complaint updates.
+- Notifications.
+- Schedule changes.
+
+Ensure that only authorized users receive relevant updates.
+
+Implement reconnection handling and fallback polling where needed.
+
+---
+
+# PART 10 — SECURITY AND RELIABILITY
+
+Security is mandatory.
+
+Implement:
+
+- Secure authentication.
+- Server-side authorization.
+- Role-based access control.
+- Supabase Row Level Security.
+- Input validation.
+- SQL injection protection.
+- XSS prevention.
+- CORS configuration.
+- API rate limiting.
+- Secure file uploads.
+- File type and file size restrictions.
+- Secret management.
+- Audit logging.
+- Error handling.
+- Request logging.
+- Database transaction handling.
+
+Do not trust frontend role information.
+
+Every sensitive action must be verified by the backend.
+
+Prevent citizens from manipulating vehicle tracking data, other citizens' complaints or municipal schedules.
+
+---
+
+# PART 11 — DEMONSTRATION ENVIRONMENT
+
+Seed realistic fictional demonstration data.
+
+Create:
+
+- One demonstration city.
+- At least five wards.
+- Multiple localities and streets.
+- Multiple collection schedules.
+- Different waste categories.
+- At least five garbage collection vehicles.
+- Multiple collection workers.
+- At least fifteen smart bins.
+- Sample complaints in different statuses.
+- Example routes.
+- Sample collection events.
+- Sample notifications.
+
+Make the demonstration environment useful immediately after setup.
+
+Create a safe way for authorized administrators to reset demonstration data.
+
+Allow judges to explore the application without requiring physical IoT hardware or municipal API access.
+
+Provide clearly labelled simulation modes for:
+
+- Vehicle movement.
+- Smart-bin readings.
+- Sample notifications.
+- AI results when provider credentials are unavailable.
+
+Never confuse simulated data with verified live information.
+
+---
+
+# PART 12 — END-TO-END USER WORKFLOWS
+
+All modules must work together.
+
+### Workflow 1: Citizen collection journey
+
+Citizen registers → selects their street → views the next pickup → receives reminder → tracks the vehicle if GPS is available → receives collection completion notification.
+
+### Workflow 2: Missed pickup
+
+Citizen reports missed collection → complaint enters database → municipal administrator receives notification → assigns worker → worker resolves issue → citizen receives resolution notification.
+
+### Workflow 3: Smart bin alert
+
+IoT sensor submits reading → backend validates reading → bin crosses critical threshold → alert is generated → administrator sees the alert → collection team receives assignment → worker updates completion.
+
+### Workflow 4: Vehicle route
+
+Administrator creates route → assigns vehicle and worker → worker starts route → vehicle location updates → collection points are completed → route progress updates → dashboard analytics refresh.
+
+### Workflow 5: Schedule change
+
+Administrator modifies collection schedule → database updates → notification engine identifies affected citizens → relevant notifications are delivered → citizen timetable refreshes.
+
+### Workflow 6: AI waste segregation
+
+Citizen uploads image → backend sends image to configured vision provider → AI classifies waste → citizen receives disposal instructions → classification record is stored.
+
+---
+
+# PART 13 — TESTING REQUIREMENTS
+
+Do not declare the project complete simply because the application starts.
+
+Create and run tests for:
+
+### Frontend
+
+- Authentication screens.
+- Role-based navigation.
+- Responsive design.
+- Forms.
+- Timetable rendering.
+- Map display.
+- Notifications.
+- Complaint submission.
+- Dashboard data.
+
+### Backend
+
+- Authentication.
+- Authorization.
+- CRUD operations.
+- Schedule calculations.
+- Collection status updates.
+- Vehicle location updates.
+- Sensor validation.
+- Complaint lifecycle.
+- Notification generation.
+- Analytics calculations.
+
+### Integration
+
+Verify that:
+
+1. Worker updates appear in the citizen portal.
+2. Schedule changes appear in the citizen portal.
+3. Complaints appear in the administrator portal.
+4. Critical bin alerts appear in the administrator portal.
+5. Resolved complaints notify citizens.
+6. Route completion updates analytics.
+
+Test empty states, invalid inputs, unauthorized access, repeated requests, network failures and missing external API credentials.
+
+Run build, lint, type checks and automated tests.
+
+Fix all critical errors before deployment.
+
+---
+
+# PART 14 — DEPLOYMENT
+
+Prepare:
+
+- Complete frontend project.
+- Complete backend project.
+- Database migrations.
+- Database seed scripts.
+- Environment variable templates.
+- API documentation.
+- Deployment configuration.
+- README.
+- Testing instructions.
+
+Support frontend deployment to Vercel and backend deployment to Render.
+
+Ensure frontend and backend communicate correctly in production.
+
+Configure CORS, environment variables and production database connections.
+
+Do not hardcode localhost API URLs.
+
+Create a health-check endpoint.
+
+Test the deployed application, not only the local development version.
+
+---
+
+# PART 15 — EXECUTION INSTRUCTIONS
+
+Follow these instructions strictly.
+
+1. Inspect the existing project directory and identify its current structure before writing code.
+2. If an existing project exists, preserve useful functionality and avoid unnecessary rewrites.
+3. Create a clear frontend/backend/database architecture.
+4. Implement all six core features.
+5. Implement the advanced intelligence modules.
+6. Connect all interfaces to real backend APIs.
+7. Implement database migrations and seed data.
+8. Add authentication and authorization.
+9. Integrate real-time functionality.
+10. Add graceful fallbacks for unavailable external services.
+11. Run all automated tests.
+12. Fix frontend and backend errors.
+13. Test all end-to-end workflows.
+14. Deploy and verify the production application.
+
+Do not stop after producing a plan.
+
+Do not stop after creating the frontend.
+
+Do not leave major modules as static mockups.
+
+Do not silently skip features because they are complex.
+
+If an external integration requires credentials or physical hardware, implement the integration interface, provide a clearly labelled demonstration fallback, and document the missing dependency.
+
+Work in logical development phases, but continue until all feasible phases are implemented and verified.
+
+At the end, provide:
+
+- Complete project structure.
+- Live application URL.
+- Backend URL.
+- Database setup instructions.
+- Environment variable list.
+- API documentation.
+- Implemented feature checklist.
+- Test results.
+- Known limitations.
+- External integrations still requiring hardware or credentials.
+
+## FINAL QUALITY STANDARD
+
+SmartWaste must look and behave like a real municipal technology product, not a student dashboard with disconnected features.
+
+A judge must be able to register as a citizen, select a location, view the waste collection timetable, experience the vehicle tracking demonstration, receive notifications, report a sanitation issue and see that issue handled through the municipal portal.
+
+The municipal administrator must be able to manage schedules, workers, vehicles, complaints, bins and operational analytics.
+
+All six core features must be interconnected.
+
+Build for functionality, reliability, scalability, accessibility and real-world deployment.
+
+**THE FINAL GOAL: MAKE WASTE COLLECTION PREDICTABLE FOR CITIZENS, ACCOUNTABLE FOR WORKERS AND INTELLIGENT FOR MUNICIPAL AUTHORITIES.**
